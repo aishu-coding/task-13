@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+
+    <style>
+        body{
+            font-family:Arial, sans-serif;
+            background-color:#e8f5f2;
+            text-align:center;
+            padding: 50px;
+        }
+
+        .container{
+            background-color:white;
+            width:300px;
+            margin:auto;
+            padding:25px;
+            border-radius:10px;
+            box-shadow: 0 0 10px lightgray;
+        }
+
+        input{
+            padding: 10px;
+            width:90%;
+            margin :10px 0;
+            border:1px solid gray;
+            border-radius :5px;
+        }
+
+        button{
+            padding:10px 15px;
+            background-color:#20a58a;
+            color: white;
+            border :none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background-color:#147a68;
+        }
+
+        #bar{
+            height: 10px;
+            width:0%;
+            background-color:gray;
+            margin-top:15px;
+            border-radius:5px;
+        }
+
+        #barBox {
+            background-color: #eeeeee;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Password Strength Checker</h2>
+
+        <p>Enter your password below</p>
+
+        <input type="password" id="password"
+        placeholder="Enter password">
+
+        <br>
+
+        <button onclick="togglePassword()">Show / Hide</button>
+
+        <h3 id="message">Password strength</h3>
+
+        <div id="barBox">
+            <div id="bar"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        let password = document.getElementById("password");
+
+        password.addEventListener("input", checkPassword);
+
+        function checkPassword() {
+
+            let value = password.value;
+            let score = 0;
+
+            if (value.length >= 8) {
+                score++;
+            }
+
+            if (/[A-Z]/.test(value)) {
+                score++;
+            }
+
+            if (/[a-z]/.test(value)) {
+                score++;
+            }
+
+            if (/[0-9]/.test(value)) {
+                score++;
+            }
+
+            if (/[^A-Za-z0-9]/.test(value)) {
+                score++;
+            }
+
+            let message = document.getElementById("message");
+            let bar = document.getElementById("bar");
+
+            if (value === "") {
+                message.innerHTML = "Please enter a password";
+                bar.style.width = "0%";
+                bar.style.backgroundColor = "gray";
+            }
+
+            else if (score <= 2) {
+                message.innerHTML = "Weak Password";
+                bar.style.width = "30%";
+                bar.style.backgroundColor = "red";
+            }
+
+            else if (score <= 4) {
+                message.innerHTML = "Medium Password";
+                bar.style.width = "65%";
+                bar.style.backgroundColor = "orange";
+            }
+
+            else {
+                message.innerHTML = "Strong Password";
+                bar.style.width = "100%";
+                bar.style.backgroundColor = "green";
+            }
+        }
+
+        function togglePassword() {
+
+            if (password.type === "password") {
+                password.type = "text";
+            }
+
+            else {
+                password.type = "password";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
